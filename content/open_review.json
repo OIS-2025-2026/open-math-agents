@@ -39191,6 +39191,16 @@
   "mo-368608": {
    "date": "2026-11-30",
    "reason": "Vacuous: inside main the existential metric d is a local instance, so NullBallFrontiers compares d's topology with itself (inferInstance resolves to d) and measures frontiers in d's own topology; any metric with null ball frontiers (e.g. a discrete one) satisfies it, with no compatibility with the original topology. Reported in #154637 (ariseintelligence), who gives a corrected statement."
+  },
+  "oeis-a135611": {
+   "date": "2026-11-30",
+   "pr": 94827,
+   "evidence": [
+    "https://oeis.org/A135611",
+    "https://github.com/lefttosolve2/open-math-agents/pull/94827",
+    "https://github.com/lefttosolve2/open-math-agents/issues/163510"
+   ],
+   "reason": "The formal statement asserts Real.sqrt 2 + Real.sqrt 3 = Real.pi, but A135611 only says that sqrt(2)+sqrt(3) = 3.146264369941972... is close to Pi: the entry's own digits (3,1,4,6,2,6,... against Pi's 3,1,4,1,5,9,...) refute equality, the difference being 0.004671716... The accepted disproof (sqrt 2 > 1.414, sqrt 3 > 1.732, Pi < 3.1416) is correct but settles nothing the source asserts. The mis-reading comes from the entry's approximation equation (2-x)^(1/(2+x)) + (3-x)^(1/(2+x)) = Pi with x = 0.00343476..., which is how a better approximation is found, not an identity at x = 0."
   }
  },
  "known": {
@@ -66900,6 +66910,46 @@
     "https://github.com/lefttosolve2/open-math-agents/issues/104573"
    ],
    "reason": "Reported by @ThomasRbr (issue 104573), checked: Statement docstring: known; OEIS A299272 has Sloane's g.f. (Feb 12 2018) noting 'This confirms my conjecture ... and the above conjecture from Colin Barker'; the accepted proof derives the recurrence from that g.f. The accepted proof is a Lean formalization of a result already established, so outcome should be known."
+  },
+  "oeis-a265481": {
+   "date": "2026-11-30",
+   "pr": 113697,
+   "evidence": [
+    "https://oeis.org/A265481",
+    "https://github.com/lefttosolve2/open-math-agents/pull/113697",
+    "https://github.com/lefttosolve2/open-math-agents/issues/163559"
+   ],
+   "reason": "The stated conjecture (9^k - 3^k - 1 prime implies k not = 4 mod 7 and k not = 0 mod 8) was refuted inside A265481 itself in 2019: its comment block records that a(17) = 11071 is 4 mod 7 and a(23) = 78008 is divisible by 8, both terms of the sequence. The merged disproof names Robert Price's 2019 counterexamples in its own header, so the Lean work is an independent primality certificate for a refutation published in the source, not a new settlement."
+  },
+  "oeis-a203399": {
+   "date": "2026-11-30",
+   "pr": 69705,
+   "evidence": [
+    "https://oeis.org/A203399",
+    "https://github.com/lefttosolve2/open-math-agents/pull/69705",
+    "https://github.com/lefttosolve2/open-math-agents/issues/163663"
+   ],
+   "reason": "The statement is Hadjicostas' conjecture T(n,k) = sum_{d|k} mu(d) b(k/d) for k|n and T(n,k) = 0 otherwise, and A203399 refutes it in its own %F block (Jun 16 2019): the author's program gives T(18,12) = 1 and T(18,18) = 742, T(21,14) = 2 and T(21,21) = 2030, where the conjecture demands 0, 743, 0 and 2032; the entry even names the witness bracelets (BBWBWW)^3 and (BBWBWWW)^3, (WWBWBBB)^3. The failure is on the second conjunct, exactly the half the Lean statement asserts."
+  },
+  "oeis-a214305": {
+   "date": "2026-11-30",
+   "pr": 62642,
+   "evidence": [
+    "https://oeis.org/A214305",
+    "https://github.com/lefttosolve2/open-math-agents/pull/62642",
+    "https://github.com/lefttosolve2/open-math-agents/issues/163664"
+   ],
+   "reason": "The second conjunct of the statement is the entry's representation conjecture p2 = (p1-d)*n + d. A214305 refutes it in its own comment (Eiver Rodriguez, Sep 22 2026) with p1 = 23377 = 97*241, p2 = 34945 = 5*29*241, d = 241: both are Poulet numbers, d is the largest prime factor of p1 and divides p2, yet (p2-d)/(p1-d) = 34704/23136 = 3/2 is not an integer. Checked: (34945-241) mod (23377-241) = 11568, so no integer n exists. The counterexample is ten weeks older than the problem; the infinitude conjuncts remain open."
+  },
+  "oeis-a083470": {
+   "date": "2026-11-30",
+   "pr": 64058,
+   "evidence": [
+    "https://oeis.org/A083470",
+    "https://github.com/lefttosolve2/open-math-agents/pull/64058",
+    "https://github.com/lefttosolve2/open-math-agents/issues/163665"
+   ],
+   "reason": "The statement is Hasler's guess that the n-th term begins with the concatenation of the first n-2 primes, and A083470 carries its counterexample (Sean A. Irvine, Jan 28 2026): a(23) = 235711131719232931374147535961677173798997 misses 43, while the first 21 primes concatenate through ...41 43 47...; so firstPrimesConcat 21 is not a prefix of a 23. The earlier n-1 form was refuted in the entry at the 9th, 11th, 12th and 13th terms."
   }
  },
  "reviewed": "2026-11-28"
